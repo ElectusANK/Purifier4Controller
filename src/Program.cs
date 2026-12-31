@@ -18,14 +18,64 @@ using Microsoft.Win32;
 [assembly:AssemblyProduct("Purifier 4 Controller")]
 [assembly:AssemblyVersion("1.0.1.0")]
 namespace Purifier4 {
+    // The old names are read only for migration and explicit cleanup.
+    internal sealed class ProfileFiles {
+        internal readonly string Connection, Taskbar, Session, Appearance;
+        readonly string oldConnection, oldTaskbar, oldSession;
+
+        internal ProfileFiles(string directory) {
+            Connection=Path.Combine(directory,"connection.dat");
+            Taskbar=Path.Combine(directory,"taskbar.ini");
+            Session=Path.Combine(directory,"session.log");
+            Appearance=Path.Combine(directory,"appearance.ini");
+            oldConnection=Path.Combine(directory,"baglanti.dat");
+            oldTaskbar=Path.Combine(directory,"sicaklik.txt");
+            oldSession=Path.Combine(directory,"son-oturum.log");
+        }
+        static void Migrate(string previous,string current) {
+            // Rename only. Never overwrite an existing profile or decrypt a saved token here.
+            if(!File.Exists(previous) || File.Exists(current))return;
+            try {File.Move(previous,current);}
+            catch(IOException) {} // Continue reading the previous file if it is locked.
+            catch(UnauthorizedAccessException) {}
+        }
+        static void DeleteIfPresent(string path) {
+            if(File.Exists(path))File.Delete(path);
+        }
+        internal void BeginSession() {
+            Migrate(oldConnection,Connection);
+            Migrate(oldTaskbar,Taskbar);
+            foreach(string log in new[]{oldSession,Session}) {
+                try {DeleteIfPresent(log);}
+                catch(IOException) {}
+                catch(UnauthorizedAccessException) {}
+            }
+        }
+        internal string SavedConnection {get{return File.Exists(Connection)?Connection:oldConnection;}}
+        internal string SavedTaskbar {get{return File.Exists(Taskbar)?Taskbar:oldTaskbar;}}
+        internal void ForgetConnection() {DeleteIfPresent(oldConnection);DeleteIfPresent(Connection);}
+        internal void DisableTaskbar() {DeleteIfPresent(oldTaskbar);DeleteIfPresent(Taskbar);}
+        internal bool IsTaskbarFile(string path) {
+            return string.Equals(path,oldTaskbar,StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(path,Taskbar,StringComparison.OrdinalIgnoreCase);
+        }
+        internal void Clear() {
+            ForgetConnection();
+            DisableTaskbar();
+            DeleteIfPresent(Appearance);
+            DeleteIfPresent(oldSession);
+            DeleteIfPresent(Session);
+        }
+    }
     static class Store {
         public static readonly string Dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Purifier4Controller");
-        static string file=Path.Combine(Dir,"baglanti.dat");
-        public static string LogFile=Path.Combine(Dir,"son-oturum.log");
-        public static bool Has { get {return File.Exists(file);} }
+        static readonly ProfileFiles Files=new ProfileFiles(Dir);
+        public static readonly string LogFile=Files.Session;
+        public static bool Has { get {return File.Exists(Files.SavedConnection);} }
+        public static void BeginSession(){Files.BeginSession();}
         static readonly object logLock=new object();
         public static void ExportLog(string path) {
-            if(String.Equals(Path.GetFullPath(path),WidgetFile,StringComparison.OrdinalIgnoreCase) ||
+            if(Files.IsTaskbarFile(Path.GetFullPath(path)) ||
                !String.Equals(Path.GetExtension(path),".txt",StringComparison.OrdinalIgnoreCase))
                 throw new ArgumentException();
             byte[] snapshot;
@@ -49,11 +99,11 @@ namespace Purifier4 {
             try {
                 ip.GetAddressBytes().CopyTo(data,0);token.CopyTo(data,4);
                 var blob=ProtectedData.Protect(data,null,DataProtectionScope.CurrentUser);
-                File.WriteAllBytes(file,blob);
+                File.WriteAllBytes(Files.Connection,blob);
             }finally{Array.Clear(data,0,data.Length);}
         }
         public static byte[] Load(ref IPAddress ip) {
-            byte[] buf=ProtectedData.Unprotect(File.ReadAllBytes(file),null,DataProtectionScope.CurrentUser);
+            byte[] buf=ProtectedData.Unprotect(File.ReadAllBytes(Files.SavedConnection),null,DataProtectionScope.CurrentUser);
             try {
                 if(buf.Length!=20)throw new InvalidDataException();
                 var addr=new IPAddress(new byte[]{buf[0],buf[1],buf[2],buf[3]});
@@ -76,22 +126,22 @@ namespace Purifier4 {
                 if(Startup!=value)throw new IOException();
             }
         }
-        public static void Forget(){if(Has)File.Delete(file);}
-        static readonly string WidgetFile=Path.Combine(Dir,"sicaklik.txt");
+        public static void Forget(){Files.ForgetConnection();}
         public static int WidgetOffset {
             get {
                 int x;
-                return File.Exists(WidgetFile) && int.TryParse(File.ReadAllText(WidgetFile),out x)
+                string path=Files.SavedTaskbar;
+                return File.Exists(path) && int.TryParse(File.ReadAllText(path),out x)
                     && x>=0 && x<=800 ? x : -1;
             }
             set {
-                if(value==-1){if(File.Exists(WidgetFile))File.Delete(WidgetFile);return;}
+                if(value==-1){Files.DisableTaskbar();return;}
                 if(value<0 || value>800)throw new ArgumentOutOfRangeException();
                 Directory.CreateDirectory(Dir);
-                File.WriteAllText(WidgetFile,value.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                File.WriteAllText(Files.Taskbar,value.ToString(System.Globalization.CultureInfo.InvariantCulture));
             }
         }
-        static readonly string Prefs=Path.Combine(Dir,"appearance.ini");
+        static readonly string Prefs=Files.Appearance;
         public static bool Modern=true,Fahrenheit;
         public static void ReadPrefs(){
             try{
@@ -109,11 +159,8 @@ namespace Purifier4 {
             File.WriteAllLines(Prefs,new[]{Lang.Codes[Lang.Index],Modern?"Modern":"Minimal",Fahrenheit?"F":"C"});
         }
         public static void ClearAll() {
-            WidgetOffset=-1;
-            if(File.Exists(Prefs))File.Delete(Prefs);
             Startup=false;
-            Forget();
-            if(File.Exists(LogFile))File.Delete(LogFile);
+            Files.Clear();
             // Never recursively remove unknown files, even in the app's own folder.
             if(Directory.Exists(Dir) && Directory.GetFileSystemEntries(Dir).Length==0)Directory.Delete(Dir);
         }
@@ -143,7 +190,7 @@ namespace Purifier4 {
                     return;
                 }
                 try {
-                    try {File.Delete(Store.LogFile);}catch{}
+                    Store.BeginSession();
                     Store.Log("Purifier 4 Controller v1.0.1");
                     using(var app=new Window()) {
                         app.Begin(quiet);

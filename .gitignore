@@ -15,11 +15,10 @@ Thumbs.db
 .DS_Store
 
 # Local profiles, credentials, traces and captures
-baglanti.dat
-appearance.ini
-sicaklik.txt
-son-oturum*
-Purifier4-*.txt
+*.dat
+*.ini
+*.txt
+!src/Strings.txt
 *.log
 *.dmp
 *.pcap*
@@ -29,7 +28,6 @@ Purifier4-*.txt
 *.snk
 .env*
 *token*.json
-*token*.txt
 *.har
 *.etl
 *.mp4

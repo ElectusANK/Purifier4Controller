@@ -8,7 +8,7 @@ Use only a device you own or are authorized to administer. Treat its token as a 
 
 In Xiaomi Home, open your **Xiaomi Smart Air Purifier 4** and select **⋯ → More device information → Device network**. Labels vary by app version. Note the local IPv4 address privately. Your router's connected devices list can also show it.
 
-The computer can use Ethernet while the purifier uses Wi-Fi. Both need to reach each other on the private LAN. A guest network or client isolation can block this. Never forward UDP 54321 to the internet.
+Your computer and purifier must be connected to the same local network. Both Ethernet and Wi-Fi connections are supported. No port forwarding is required.
 
 ## 2. Obtain a token if needed
 
@@ -26,21 +26,23 @@ If sign-in or retrieval fails, consult the author's current documentation. Never
 
 Enter the IP and token under **Device connection**. Choose whether to save the connection, then select **Connect**. The app checks the model before property requests. Saving happens after successful validation. Turn on the purifier to see sensor readings.
 
-- **Timeout** — Check whether Xiaomi Home can reach the purifier, wait for Wi-Fi to stabilize, confirm the current IP and try **Refresh**. No port forwarding is needed.
+- **Timeout** — Check whether Xiaomi Home can reach the purifier, wait for Wi-Fi to stabilize, confirm the current IP and try **Refresh**. Check whether the router isolates guest devices.
 - **Wrong device or invalid token** — Check the exact model and account record again. Pairing changes can invalidate a token. Do not reset a working device just to diagnose a timeout.
 - **Different values** — The panel shows reported sensor values. The purifier display and app can refresh or round differently.
 - **Moving the EXE** — Exit any older copy first. If startup is enabled, switch it off and on after moving to refresh the path.
 
 ## 4. Manage local data
 
-The app stores data under `%LOCALAPPDATA%\Purifier4Controller`. Older versions may share this folder.
+The app stores its files in `%LOCALAPPDATA%\Purifier4Controller`. If you used an earlier build, close it before starting this one. Your saved connection and taskbar position carry over automatically for the same Windows account.
 
 | File | Contents |
 | --- | --- |
-| `baglanti.dat` | Optional saved IP and token, protected with DPAPI for this Windows account |
+| `connection.dat` | Optional saved IP and token, protected with DPAPI for this Windows account |
 | `appearance.ini` | Language, layout and unit preferences |
-| `sicaklik.txt` | Taskbar display setting |
-| `son-oturum.log` | Current session diagnostics in English, replaced at the next launch. Temperature is logged in °C. |
+| `taskbar.ini` | Left margin for the optional temperature display. Turning the display off removes this file. |
+| `session.log` | Current session diagnostics in English, replaced at the next launch. Temperature is logged in °C. |
+
+**Device connection → Forget saved token** removes the saved IP and token from this PC. It does not change the token on your purifier.
 
 **Start with Windows** controls the `Purifier4Controller` value in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. Turning it off removes the value. **Settings → Session log** lets you save a separate text copy. Review it locally before sharing even a small excerpt.
 

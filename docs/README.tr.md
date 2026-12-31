@@ -12,11 +12,11 @@ Bu bağımsız proje yalnızca `zhimi.airp.mb5` modelini destekler. Xiaomi ile r
 2. EXE’yi yazma iznin olan kalıcı bir klasöre koyup aç. Program taşınabilirdir. Windows 11’in .NET Framework 4.8 veya 4.8.1 bileşenini kullanır.
 3. İlk kurulum İngilizce açılır. **Language** listesinin ikinci seçeneği **Türkçe**. Kayıtlı bağlantıyla açılıyorsa dil listesine dişli simgesinden ulaşabilirsin.
 4. Gerekirse **Cihaz bağlantısı** ekranında cihazın yerel IPv4 adresini ve 32 onaltılık karakterli miIO tokenini gir. Telefonda IP adresi için Xiaomi Home içindeki cihaz ayarlarından **Daha fazla cihaz bilgisi → Cihaz ağı** bölümüne bak. Tokeni yalnızca uygulamaya gir.
-5. **Bağlan** düğmesi yerel bağlantıyı sınar. Bilgiler ancak başarılı bağlantıdan sonra ve saklama açıkken kaydedilir. IP ve token aynı Windows kullanıcısı için DPAPI ile şifrelenir. Kayıtlı bağlantıyı silmek için **Kayıtlı tokeni sil** seçeneğini kullan.
+5. **Bağlan** düğmesi yerel bağlantıyı sınar. Bilgiler ancak başarılı bağlantıdan sonra ve saklama açıkken kaydedilir. IP ve token aynı Windows kullanıcısı için DPAPI ile şifrelenir. Kayıtlı bağlantıyı bu bilgisayardan silmek için **Kayıtlı tokeni sil** seçeneğini kullan.
 
-Bilgisayar Ethernet, hava temizleyici Wi-Fi üzerinden aynı yerel ağa bağlanabilir. Aralarında UDP 54321 trafiğine izin verilmesi gerekir. Cihazın modelini ilk bağlantıda doğrular. Başka bir model veya geçersiz yanıt alırsa komut göndermez. Ağ taraması, Xiaomi hesabıyla giriş, bulut bağlantısı veya güncelleme servisi yoktur.
+Bilgisayar ve hava temizleyici aynı yerel ağda olmalı. Bilgisayar Ethernet veya Wi-Fi kullanabilir. Modemde port açmana gerek yok. Uygulama cihazın modelini ilk bağlantıda doğrular. Başka bir model veya geçersiz yanıt alırsa komut göndermez. Ağ taraması, Xiaomi hesabıyla giriş, bulut bağlantısı veya güncelleme servisi yoktur.
 
-Önceki v0.9 sürümleriyle aynı Windows kullanıcı klasörünü kullanır. Sakladığın bağlantıyı kullanmak istiyorsan eski uygulamada verileri silme. Windows ile başlat açıksa ve EXE adı veya konumu değiştiyse v1.0.1’de seçeneği kapatıp tekrar aç. Bu işlem başlangıç kaydını güncel dosyaya yöneltir.
+Eski sürümü tepsi simgesinden kapattıktan sonra aynı Windows hesabında yeni sürümü aç. Kayıtlı bağlantın ve görev çubuğu konumun otomatik aktarılır. Uygulamayı farklı bir klasöre taşıdıysan Windows ile başlat seçeneğini kapatıp tekrar aç.
 
 <a id="token"></a>
 ## Cihaz tokeni nasıl alınır?
@@ -60,10 +60,10 @@ QR kodunu, terminal çıktısını, tokeni veya ayar dosyalarını kimseye gönd
 
 **Ayarlar → Uygulamayı kaldır → Kaldır**. Onay ekranında varsayılan işlem İptal’dir. Kaldırma, geçerli kullanıcının başlangıç kaydını ve uygulamanın aşağıdaki dosyalarını temizler. Bunlar aynı klasörü kullanan eski sürümler tarafından da kullanılabilir.
 
-- %LOCALAPPDATA%\Purifier4Controller\baglanti.dat
-- %LOCALAPPDATA%\Purifier4Controller\appearance.ini
-- %LOCALAPPDATA%\Purifier4Controller\sicaklik.txt
-- %LOCALAPPDATA%\Purifier4Controller\son-oturum.log
+- `%LOCALAPPDATA%\Purifier4Controller\connection.dat`
+- `%LOCALAPPDATA%\Purifier4Controller\appearance.ini`
+- `%LOCALAPPDATA%\Purifier4Controller\taskbar.ini`
+- `%LOCALAPPDATA%\Purifier4Controller\session.log`
 - HKCU\Software\Microsoft\Windows\CurrentVersion\Run altındaki Purifier4Controller değeri
 
 Veri klasörü yalnızca boşsa silinir. Çalışmakta olan EXE’nin silinmesi için bir defalık Windows PowerShell yardımcısı açılır. Yardımcı ana uygulamanın kapanmasını bekler, dosya içeriğinin SHA-256 özetini kontrol eder ve doğruladığı EXE’yi siler. Kalıcı yardımcı dosya, hizmet veya zamanlanmış görev kurmaz. Cihazın ayarları, dışa aktarılan günlükler, sistem günlükleri, diğer EXE kopyaları korunur.

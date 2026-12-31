@@ -2,7 +2,7 @@
 
 Start with a focused issue or pull request describing the user-visible problem. Use English or Turkish. For a security issue follow [SECURITY.md](SECURITY.md).
 
-1. On Windows 11, run `.\build.cmd test` from the repository root. The offline tests never contact a purifier.
+1. On Windows 11, run `.\build.cmd test` from the repository root. The offline checks use a temporary folder for migration tests. They never contact a purifier or change your saved connection.
 2. Keep local data, logs, binaries and device-specific values out of commits. Review the staged diff, including screenshots and metadata.
 3. For language changes, keep the language order in `src/Lang.cs` and one non-empty column per language in `src/Strings.txt`. Check the panel in both layouts.
 4. Explain what you tested and what still needs hardware verification. Contributions are accepted under the [MIT license](LICENSE).

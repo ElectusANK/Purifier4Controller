@@ -7,7 +7,7 @@ using System.Runtime.Serialization.Json;
 using System.Reflection;
 
 namespace Purifier4 {
-    // No window, UDP traffic, saved settings or registry writes.
+    // Uses only a temporary test folder. No access to real device or user settings.
     static class Smoke {
         static void Check(bool ok, string name) {
             if (!ok) throw new Exception(name);
@@ -30,7 +30,51 @@ namespace Purifier4 {
             var flag = Parse<Entry>(@"{""value"":false}");
             Check(flag.value is bool && !(bool)flag.value && flag.code == null, "switch");
         }
+        static void CheckProfile() {
+            string folder=Path.Combine(Path.GetTempPath(),"Purifier4-tests-"+Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+            try {
+                var files=new ProfileFiles(folder);
+                files.BeginSession();
+                Check(Directory.GetFiles(folder).Length==0,"clean start");
+                string previous=Path.Combine(folder,"baglanti.dat");
+                string position=Path.Combine(folder,"sicaklik.txt");
+                string log=Path.Combine(folder,"son-oturum.log");
+                string other=Path.Combine(folder,"keep.txt");
+                File.WriteAllBytes(previous,new byte[]{0,1,128,255});
+                File.WriteAllText(position,"0");
+                File.WriteAllText(log,"previous session");
+                File.WriteAllText(other,"keep");
+                File.WriteAllText(files.Appearance,"preferences");
+                Check(files.SavedConnection==previous && files.SavedTaskbar==position,"legacy fallback");
+                files.BeginSession();
+                Check(!File.Exists(previous) && !File.Exists(position) && !File.Exists(log),"migration");
+                Check(Path.GetFileName(files.Connection)=="connection.dat" &&
+                      Path.GetFileName(files.Taskbar)=="taskbar.ini" &&
+                      Path.GetFileName(files.Session)=="session.log","profile names");
+                Check(BitConverter.ToString(File.ReadAllBytes(files.SavedConnection))=="00-01-80-FF" &&
+                      File.ReadAllText(files.SavedTaskbar)=="0","preserve previous data");
+                File.WriteAllText(previous,"older");
+                File.WriteAllText(position,"800");
+                File.WriteAllText(files.Session,"old session");
+                files.BeginSession();
+                Check(!File.Exists(files.Session) && File.ReadAllText(files.Appearance)=="preferences" &&
+                      File.ReadAllText(files.SavedTaskbar)=="0" &&
+                      BitConverter.ToString(File.ReadAllBytes(files.SavedConnection))=="00-01-80-FF","current wins");
+                files.ForgetConnection();
+                files.DisableTaskbar();
+                files.BeginSession();
+                Check(!File.Exists(files.SavedConnection) && !File.Exists(files.SavedTaskbar),"no stale restore");
+                File.WriteAllText(log,"legacy");
+                File.WriteAllText(files.Session,"test");
+                files.Clear();
+                Check(Directory.GetFiles(folder).Length==1 && File.ReadAllText(other)=="keep","safe cleanup");
+            } finally {
+                Directory.Delete(folder,true);
+            }
+        }
         static int Main() {
+            CheckProfile();
             CheckResponses();
             string license = Program.LicenseText().Replace("\r", "").Replace("\n", " ");
             Check(license.Contains("MIT License") && license.Contains("ElectusANK") &&
@@ -64,7 +108,7 @@ namespace Purifier4 {
                 bar.Y = screen.Bottom - 1;
                 Check(TaskbarTemperature.Place(screen,bar,dpi,0).IsEmpty, "hidden bar");
             }
-            Console.WriteLine("PASS - device JSON, MIT license, language resources, units, icon, IPv4 boundaries and taskbar geometry.");
+            Console.WriteLine("PASS - profile migration, device JSON, MIT license, language resources, units, icon, IPv4 boundaries and taskbar geometry.");
             return 0;
         }
     }

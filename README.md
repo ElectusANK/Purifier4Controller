@@ -1,6 +1,6 @@
 # Purifier 4 Controller
 
-Control a **Xiaomi Smart Air Purifier 4** from the Windows 11 system tray. Switch from Auto to a fan level, recall the purifier's saved manual speed or check the room temperature without opening your phone.
+Control a **Xiaomi Smart Air Purifier 4** from the Windows 11 system tray. Switch from Auto to a fan level, recall the purifier's saved manual speed or check the room temperature without reaching for your phone.
 
 **[Download for Windows](https://github.com/ElectusANK/Purifier4Controller/releases/download/v1.0.1/Purifier4Controller-v1.0.1.exe)** · [Setup & device token](docs/SETUP.md) · [Türkçe](docs/README.tr.md) · [Releases](https://github.com/ElectusANK/Purifier4Controller/releases)
 
@@ -16,7 +16,7 @@ Control a **Xiaomi Smart Air Purifier 4** from the Windows 11 system tray. Switc
 
 1. Check the model. This version supports **`zhimi.airp.mb5`** only. Lite, Pro and Compact variants are outside its scope.
 2. Save `Purifier4Controller-v1.0.1.exe` in a folder you can write to and run it. Windows 11 includes the required .NET Framework 4.8 or 4.8.1. No installation is needed.
-3. Enter the purifier's private IPv4 address and its 32-character hexadecimal miIO device token. [Find both safely](docs/SETUP.md). Select **Connect**. A wired PC and a Wi-Fi purifier can share the same LAN.
+3. Enter the purifier's private IPv4 address and its 32-character hexadecimal miIO device token. [Find both safely](docs/SETUP.md). Select **Connect**. Use the same local network for both devices.
 4. Left-click the tray icon for the panel or right-click for quick controls and **Exit**. If the icon is hidden, check the tray overflow.
 
 The controller talks directly to the configured device over UDP 54321 and checks its model. There is no account login, cloud relay, network scan, telemetry or update service in the controller. Getting a token with the optional third-party tool involves a separate Xiaomi account sign-in.
@@ -25,7 +25,7 @@ The controller talks directly to the configured device over UDP 54321 and checks
 
 | Control | What happens |
 | --- | --- |
-| Power and negative ions | Toggle them independently while the purifier is running. |
+| Power and negative ions | Turn the purifier on or off. While it is on, you can also switch negative ions on or off. |
 | Auto, ♡, levels 1–3 | The heart recalls the manual speed stored on the purifier. It leaves the saved speed unchanged. Level 3 is a separate setting. |
 | PM2.5, temperature, humidity | Opening the panel refreshes controls first and sensors next. The panel refreshes every 30 seconds while open. Readings clear when power is off. |
 | Taskbar temperature | Optional. While the panel is hidden, the indicator requests temperature every five minutes. Choose °C or °F. |
@@ -49,10 +49,10 @@ To compile on Windows 11, open PowerShell at the repository root with the .NET F
 .\build.cmd test
 ```
 
-This builds `bin\Purifier4Controller-v1.0.1.exe` and runs offline checks for device responses, the embedded MIT license, localization, temperature conversion, the icon, private address boundaries and taskbar placement. Use `.\build.cmd` for the app alone. Different compilers can produce different hashes. See [Contributing](CONTRIBUTING.md) for the hardware test checklist.
+This builds `bin\Purifier4Controller-v1.0.1.exe` and runs offline checks for profile migration, device responses, the embedded MIT license, localization, temperature conversion, the icon, private address boundaries and taskbar placement. Use `.\build.cmd` for the app alone. Different compilers can produce different hashes. See [Contributing](CONTRIBUTING.md) for the hardware test checklist.
 
 ## License and credits
 
-[MIT](LICENSE) © 2026 ElectusANK. Run `Purifier4Controller-v1.0.1.exe --license` to view the license offline.
+[MIT](LICENSE) © 2026 ElectusANK. In PowerShell, run `.\Purifier4Controller-v1.0.1.exe --license` to view the license offline.
 
 Independent project, unaffiliated with Xiaomi. Product names belong to their respective owners. Thanks to [Piotr Machowski](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) for the optional, separately maintained token utility. It is not included here.
