@@ -1,0 +1,35 @@
+# Build output and editor state
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+Thumbs.db
+.DS_Store
+
+# Local profiles, credentials, traces and captures
+baglanti.dat
+appearance.ini
+sicaklik.txt
+son-oturum*
+Purifier4-*.txt
+*.log
+*.dmp
+*.pcap*
+*.pfx
+*.pem
+*.key
+*.snk
+.env*
+*token*.json
+*token*.txt
+*.har
+*.etl
+*.mp4
