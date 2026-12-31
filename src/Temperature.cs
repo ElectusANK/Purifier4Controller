@@ -17,6 +17,8 @@ namespace Purifier4 {
         TaskbarTemperature overlay;
 
         void BuildTemperatureChoice(){
+            int limit=TaskbarTemperature.CurrentMaximum();
+            int current=Math.Min(previewOffset,limit);
             Lab(config,T("offset"),46,251,177,27,14,fg);
             var offsetBox=Put(config,new Board(),254,250,108,28);
             offsetBox.Paint+=delegate(object source,PaintEventArgs e){
@@ -24,19 +26,19 @@ namespace Purifier4 {
                 Ui.Box(e.Graphics,1,1,offsetBox.Width-2,offsetBox.Height-2,U(6),Ui.Fill,Ui.Edge);
             };
             leftOffset=Put(offsetBox,new TextBox{BackColor=Ui.Fill,ForeColor=fg,BorderStyle=BorderStyle.None,
-                TextAlign=HorizontalAlignment.Center,Font=Face(15),MaxLength=3,Text=previewOffset.ToString(),
+                TextAlign=HorizontalAlignment.Center,Font=Face(15),MaxLength=Math.Max(5,limit.ToString().Length),Text=current.ToString(),
                 AccessibleName=T("offset")+" (px)"},7,4,60,20);
             leftOffset.Top=(offsetBox.Height-leftOffset.Height)/2;
             Lab(offsetBox,"px",74,2,27,24,13,Muted).BackColor=Ui.Fill;
-            slider=Put(config,new RangeBar{Value=previewOffset,AccessibleName=T("offset")},12,278,358,26);
-            var reset=Btn(config,T("reset"),13,305,123,34,delegate{slider.Change(176);SaveOffset();},null,true);
+            slider=Put(config,new RangeBar{Maximum=limit,Value=current,AccessibleName=T("offset")},12,278,358,26);
+            var reset=Btn(config,T("reset"),13,305,123,34,delegate{slider.Change(Math.Min(176,slider.Maximum));SaveOffset();},null,true);
             reset.ForeColor=Ui.Accent;
             var save=Btn(config,T("save"),229,305,135,34,SaveOffset,null,false,false,14,true);
             save.Selected=true;
             slider.Change=delegate(int n){leftOffset.Text=n.ToString();};
             leftOffset.TextChanged+=delegate{
                 int x;
-                if(!TryOffset(out x)){Info(T("bounds"),true);return;}
+                if(!TryOffset(out x)){Info(string.Format(T("bounds"),slider.Maximum),true);return;}
                 Info("",false);
                 previewOffset=slider.Value=x;slider.Invalidate();RenderOverlay();
             };
@@ -44,13 +46,21 @@ namespace Purifier4 {
                 if(e.KeyCode==Keys.Enter){e.SuppressKeyPress=true;SaveOffset();}
             };
         }
+        void RefreshPositionRange(){
+            if(!editing || page!=Page.Settings || slider==null || slider.IsDisposed)return;
+            int limit=TaskbarTemperature.CurrentMaximum();
+            if(slider.Maximum==limit)return;
+            slider.Maximum=limit;
+            int current=Math.Min(limit,previewOffset);slider.Value=current;
+            leftOffset.Text=current.ToString();slider.Invalidate();
+        }
         bool TryOffset(out int x){
             return int.TryParse(leftOffset.Text,System.Globalization.NumberStyles.None,
-                System.Globalization.CultureInfo.InvariantCulture,out x) && x>=0 && x<=800;
+                System.Globalization.CultureInfo.InvariantCulture,out x) && x>=0 && x<=slider.Maximum;
         }
         void SaveOffset(){
             int x;
-            if(!TryOffset(out x)){Info(T("bounds"),true);return;}
+            if(!TryOffset(out x)){Info(string.Format(T("bounds"),slider.Maximum),true);return;}
             try{
                 Store.WidgetOffset=x;savedOffset=previewOffset=x;
                 leftOffset.Text=x.ToString();Info(T("saved"),false);

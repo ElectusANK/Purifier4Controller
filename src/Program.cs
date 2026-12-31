@@ -13,10 +13,10 @@ using System.Reflection;
 using Microsoft.Win32;
 [assembly:AssemblyCompany("ElectusANK")]
 [assembly:AssemblyCopyright("© ElectusANK")]
-[assembly:AssemblyFileVersion("1.0.1.0")]
+[assembly:AssemblyFileVersion("1.0.2.0")]
 [assembly:AssemblyTitle("Purifier 4 Controller")]
 [assembly:AssemblyProduct("Purifier 4 Controller")]
-[assembly:AssemblyVersion("1.0.1.0")]
+[assembly:AssemblyVersion("1.0.2.0")]
 namespace Purifier4 {
     // The old names are read only for migration and explicit cleanup.
     internal sealed class ProfileFiles {
@@ -132,11 +132,11 @@ namespace Purifier4 {
                 int x;
                 string path=Files.SavedTaskbar;
                 return File.Exists(path) && int.TryParse(File.ReadAllText(path),out x)
-                    && x>=0 && x<=800 ? x : -1;
+                    && x>=0 ? x : -1;
             }
             set {
                 if(value==-1){Files.DisableTaskbar();return;}
-                if(value<0 || value>800)throw new ArgumentOutOfRangeException();
+                if(value<0)throw new ArgumentOutOfRangeException();
                 Directory.CreateDirectory(Dir);
                 File.WriteAllText(Files.Taskbar,value.ToString(System.Globalization.CultureInfo.InvariantCulture));
             }
@@ -191,7 +191,7 @@ namespace Purifier4 {
                 }
                 try {
                     Store.BeginSession();
-                    Store.Log("Purifier 4 Controller v1.0.1");
+                    Store.Log("Purifier 4 Controller v1.0.2");
                     using(var app=new Window()) {
                         app.Begin(quiet);
                         Application.Run();

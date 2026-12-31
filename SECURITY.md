@@ -1,25 +1,27 @@
 # Security and privacy
 
-Use the latest release on a trusted private LAN. Keep UDP 54321 off the public internet. The purifier token authorizes local control. Windows DPAPI protects a saved connection at rest for the current user. Software running as that same user may still be able to access it.
+Purifier 4 Controller communicates directly with your purifier on the local network over UDP 54321. No port forwarding is needed.
+
+The device token allows local control. Keep tokens, login QR codes and token extractor output private. The extractor signs in to Xiaomi Cloud and may list other devices on your account.
+
+If you save a connection, Windows DPAPI encrypts it for your account. Other software running under that account may still access it. [Manage saved data](docs/SETUP.md#4-manage-local-data).
 
 ## Verify a download
 
-The Windows executable is not digitally signed, so Windows may show an unknown publisher. Download it from the [project releases](https://github.com/ElectusANK/Purifier4Controller/releases) and keep Windows security protections enabled.
-
-To check file integrity, run this command in the download folder and compare the result with the SHA-256 in the release notes for that version.
+The [release executable](https://github.com/ElectusANK/Purifier4Controller/releases) is unsigned, so Windows may show an unknown publisher. Run this command in PowerShell from the download folder to verify the file.
 
 ```powershell
-Get-FileHash .\Purifier4Controller-v1.0.1.exe -Algorithm SHA256
+Get-FileHash .\Purifier4Controller-v1.0.2.exe -Algorithm SHA256
 ```
 
-If the values differ, do not run the file. You can also [build from source](README.md#build-from-source).
+Compare the result with the SHA-256 in the release notes for that version. If they differ, discard the file and download it again or [build from source](README.md#build-from-source).
 
 ## Report a vulnerability
 
-Use **Security → Report a vulnerability** on the [GitHub repository](https://github.com/ElectusANK/Purifier4Controller/security). If private reporting is unavailable, open a public issue asking only for a private reporting channel. Do not publish sensitive details.
+Select **Report a vulnerability** under [Security](https://github.com/ElectusANK/Purifier4Controller/security). If unavailable, open an issue asking for a private contact channel and save the details for that channel.
 
-Include the version, impact, expected behavior and a minimal reproduction using dummy data. Never send real tokens, passwords, cloud cookies, login QR codes, IP or MAC addresses, device IDs, Wi-Fi names, connection files, screenshots of the token utility or raw logs.
+Include the version, impact and steps to reproduce with sample data.
 
 ## If you exposed a secret
 
-Remove public copies promptly. A deletion commit alone leaves history and caches. Treat a disclosed token as compromised. Follow Xiaomi's current instructions for revoking access or re-pairing, then confirm the old token is invalid. Forgetting a saved token only removes the local copy. Review Xiaomi account sessions if sign-in details were exposed.
+Remove public copies, including any in commit history. Follow Xiaomi’s instructions to revoke access or pair the device again, then confirm the old token no longer works. **Forget saved token** deletes only the local copy. If login details were exposed, review your Xiaomi account sessions.

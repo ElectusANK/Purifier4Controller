@@ -83,6 +83,7 @@ namespace Purifier4 {
             for (int i = 0; i < Lang.Names.Length; i++) {
                 Lang.Index = i;
                 Check(!String.IsNullOrEmpty(Lang.T("settings")), "settings");
+                Check(string.Format(Lang.T("bounds"),1792).Contains("1792"), "dynamic margin message");
                 Check(Lang.Temperature(20).EndsWith(" °C"), "unit");
             }
             Lang.Index = 1;
@@ -96,6 +97,22 @@ namespace Purifier4 {
             foreach (int octet in new int[]{15,16,31,32}) {
                 var sample = new IPAddress(new byte[]{172,(byte)octet,0,1});
                 Check(Store.Local(sample) == (octet == 16 || octet == 31), "private range");
+            }
+            Check(TaskbarTemperature.MaxOffset(1920,96)==1792,"1080p");
+            Check(TaskbarTemperature.MaxOffset(3840,144)==2432,"4K at 150%");
+            foreach (int width in new[]{1280,1920,2560,3440,3840,5120,7680,15360})
+            foreach (int dpi in new[]{96,101,110,120,132,144,168,192,240,288}) {
+                var desk = new Rectangle(-100,0,width,1080);
+                int height = 48*dpi/96;
+                var task = new Rectangle(desk.X,desk.Bottom-height,width,height);
+                int max = TaskbarTemperature.MaxOffset(width,dpi);
+                var end = TaskbarTemperature.Place(desk,task,dpi,max);
+                Check(end.Width==128*dpi/96 && task.Contains(end),"manual right edge");
+                Check((max+1)*dpi/96+end.Width>width,"full available range");
+                Check(TaskbarTemperature.Place(desk,task,dpi,int.MaxValue)==end,"clamp after resize");
+                Check(TaskbarTemperature.Place(desk,task,dpi,-1).IsEmpty,"negative position");
+                int margin = Math.Min(1573,max);
+                Check(TaskbarTemperature.Place(desk,task,dpi,margin).Left==desk.Left+margin*dpi/96,"custom position");
             }
             var screen = new Rectangle(0, 0, 1920, 1080);
             foreach (int dpi in new int[]{96,120,144,168,192}) {

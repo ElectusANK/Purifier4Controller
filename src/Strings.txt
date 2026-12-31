@@ -9,7 +9,7 @@ offset|Left margin|Soldan uzaklık|Abstand links|Marge à gauche|Margen izquierd
 reset|Reset|Sıfırla|Zurücksetzen|Réinitialiser|Restablecer|Ripristina|Redefinir|Resetuj|Сбросить|重置|リセット|초기화
 save|Save|Kaydet|Speichern|Enregistrer|Guardar|Salva|Salvar|Zapisz|Сохранить|保存|保存|저장
 saved|Saved|Kaydedildi|Gespeichert|Enregistré|Guardado|Salvato|Salvo|Zapisano|Сохранено|已保存|保存しました|저장됨
-bounds|Enter 0–800 px.|0–800 px arasında bir değer gir.|0–800 px eingeben.|Saisissez de 0 à 800 px.|Introduce de 0 a 800 px.|Inserisci da 0 a 800 px.|Digite de 0 a 800 px.|Wpisz od 0 do 800 px.|Введите от 0 до 800 пикс.|请输入 0–800 px。|0～800 px で入力してください。|0~800 px 사이로 입력하세요.
+bounds|Enter 0–{0} px.|0–{0} px arasında bir değer gir.|0–{0} px eingeben.|Saisissez de 0 à {0} px.|Introduce de 0 a {0} px.|Inserisci da 0 a {0} px.|Digite de 0 a {0} px.|Wpisz od 0 do {0} px.|Введите от 0 до {0} пикс.|请输入 0–{0} px。|0～{0} px で入力してください。|0~{0} px 사이로 입력하세요.
 startup|Start with Windows|Windows ile başlat|Mit Windows starten|Lancer avec Windows|Iniciar con Windows|Avvia con Windows|Iniciar com o Windows|Uruchom z Windows|Запускать с Windows|随 Windows 启动|Windows と同時に起動|Windows 시작 시 실행
 connectpage|Device connection|Cihaz bağlantısı|Geräteverbindung|Connexion à l’appareil|Conexión del dispositivo|Connessione dispositivo|Conexão do dispositivo|Połączenie z urządzeniem|Подключение устройства|设备连接|デバイス接続|기기 연결
 log|Session log|Günlük|Protokoll|Journal|Registro|Registro|Registro|Dziennik|Журнал|运行日志|ログ|로그

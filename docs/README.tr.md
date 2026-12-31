@@ -1,78 +1,83 @@
-# Purifier 4 Controller v1.0.1
+# Purifier 4 Controller
 
-Windows 11 • Xiaomi Smart Air Purifier 4 • zhimi.airp.mb5
+Xiaomi Smart Air Purifier 4’ü Windows 11’de saatin yanındaki simgeden kontrol et. Fan hızını değiştir, hava kalitesini kontrol et veya oda sıcaklığını görev çubuğunda gör.
 
-[English](../README.md) · [Windows sürümünü indir](https://github.com/ElectusANK/Purifier4Controller/releases/download/v1.0.1/Purifier4Controller-v1.0.1.exe) · [Token alma](#token)
-
-Bu bağımsız proje yalnızca `zhimi.airp.mb5` modelini destekler. Xiaomi ile resmî bir bağlantısı yoktur.
+[Windows sürümünü indir](https://github.com/ElectusANK/Purifier4Controller/releases/download/v1.0.2/Purifier4Controller-v1.0.2.exe) · [Token alma](#token) · [English](../README.md)
 
 ## Başlangıç
 
-1. Eski sürüm çalışıyorsa saat yanındaki simgeye sağ tıklayıp **Çıkış** seç. Saklamak istediğin günlüğü önce dışa aktar.
-2. EXE’yi yazma iznin olan kalıcı bir klasöre koyup aç. Program taşınabilirdir. Windows 11’in .NET Framework 4.8 veya 4.8.1 bileşenini kullanır.
-3. İlk kurulum İngilizce açılır. **Language** listesinin ikinci seçeneği **Türkçe**. Kayıtlı bağlantıyla açılıyorsa dil listesine dişli simgesinden ulaşabilirsin.
-4. Gerekirse **Cihaz bağlantısı** ekranında cihazın yerel IPv4 adresini ve 32 onaltılık karakterli miIO tokenini gir. Telefonda IP adresi için Xiaomi Home içindeki cihaz ayarlarından **Daha fazla cihaz bilgisi → Cihaz ağı** bölümüne bak. Tokeni yalnızca uygulamaya gir.
-5. **Bağlan** düğmesi yerel bağlantıyı sınar. Bilgiler ancak başarılı bağlantıdan sonra ve saklama açıkken kaydedilir. IP ve token aynı Windows kullanıcısı için DPAPI ile şifrelenir. Kayıtlı bağlantıyı bu bilgisayardan silmek için **Kayıtlı tokeni sil** seçeneğini kullan.
+Bu sürüm yalnızca **Xiaomi Smart Air Purifier 4** (`zhimi.airp.mb5`) modelini destekler.
 
-Bilgisayar ve hava temizleyici aynı yerel ağda olmalı. Bilgisayar Ethernet veya Wi-Fi kullanabilir. Modemde port açmana gerek yok. Uygulama cihazın modelini ilk bağlantıda doğrular. Başka bir model veya geçersiz yanıt alırsa komut göndermez. Ağ taraması, Xiaomi hesabıyla giriş, bulut bağlantısı veya güncelleme servisi yoktur.
-
-Eski sürümü tepsi simgesinden kapattıktan sonra aynı Windows hesabında yeni sürümü aç. Kayıtlı bağlantın ve görev çubuğu konumun otomatik aktarılır. Uygulamayı farklı bir klasöre taşıdıysan Windows ile başlat seçeneğini kapatıp tekrar aç.
+1. `Purifier4Controller-v1.0.2.exe` dosyasını indirip çalıştır. Kurulum gerekmez.
+2. İlk ekranda **Language** listesinden **Türkçe**’ye geç. Dili daha sonra ayarlardan da değiştirebilirsin.
+3. Bilgisayar ile hava temizleyiciyi aynı ev ağına bağla. Bilgisayarda Ethernet veya Wi-Fi kullanabilirsin.
+4. Xiaomi Home’da cihazı aç. **⋯ → Daha fazla cihaz bilgisi → Cihaz ağı** bölümünden yerel IP adresini bul.
+5. **Cihaz bağlantısı** ekranına IP adresini ve [32 karakterli cihaz tokenini](#token) gir.
+6. Bilgileri kaydetmek istersen **Bu Windows hesabında şifreli sakla** seçeneğini aç.
+7. **Bağlan**’a bas. Uygulama bilgileri kaydetmeden önce cihaz modelini doğrular.
 
 <a id="token"></a>
 ## Cihaz tokeni nasıl alınır?
 
-Elinde token varsa bu adımı atla. Yalnızca sana ait veya yönetmeye yetkili olduğun cihaz için işlem yap. Tokeni parola gibi koru.
+Tokeni bulmak için Piotr Machowski’nin [Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) aracını kullanabilirsin.
 
-[Piotr Machowski’nin Xiaomi Cloud Tokens Extractor aracı](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) ayrı bir projedir. Xiaomi hesabına erişir ve **hesaptaki diğer cihazların bilgilerini de** gösterebilir. Kaynağı ve güncel açıklamaları inceleyip güveniyorsan kullan. Denetleyiciye bu aracı dahil etmedik. Ekran paylaşımını, ekran kaydını ve pano eşitlemeyi kapalı tut.
-
-1. Xiaomi Home’da temizleyiciyi aç. **⋯ → Daha fazla cihaz bilgisi → Cihaz ağı** altında IP adresini kontrol et.
-2. Windows için aracın [geliştiriciye ait sürüm sayfasından](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor/releases/latest) `token_extractor.exe` dosyasını bul. Sürümdeki talimatları kontrol et.
-3. Giriş yöntemi sorulduğunda `q` yazıp Enter’a bas. Yalnızca kendi bilgisayarında az önce başlattığın oturumun QR kodunu tara. Telefonda açılan Xiaomi oturum isteğini kontrol et. Tanımadığın bir konum veya beklenmedik bir istek varsa iptal et.
-4. Sunucu sorusunda bölgeyi biliyorsan seç. Boş bırakıp Enter’a basarsan araç mevcut sunucuları kontrol eder. Listede aynı hesapla ilişkili farklı bölge kayıtları çıkabilir. Bu işlem çevredeki Wi-Fi cihazlarını taramaz.
-5. **MODEL** alanında `zhimi.airp.mb5` satırını bul. İsim ve **IP** bilgilerini Xiaomi Home ile karşılaştır. Birden fazla eşleşme varsa uygulamadaki **Cihaz Kimliği** ile **ID** değerini kendi ekranında karşılaştır. Emin değilsen devam etme.
-6. Yalnızca o kaydın 32 onaltılık karakter içeren **TOKEN** değerini denetleyicideki **Cihaz tokeni** alanına gir. **BLE KEY**, **ID**, MAC ve Xiaomi parolası bu alana girilmez. Aracı kapat. Kopyaladıysan panoyu ve Win+V geçmişindeki ilgili kayıtları temizle.
-
-QR kodunu, terminal çıktısını, tokeni veya ayar dosyalarını kimseye gönderme. Bağlantı hatasında IP değişmiş olabilir. Konuk ağı ve cihaz izolasyonunu kontrol et. Modemden internete port açma.
+1. Aracın [sürümler sayfasından](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor/releases/latest) `token_extractor.exe` dosyasını indirip çalıştır.
+2. QR koduyla giriş için `q` yazıp Enter’a bas. Bilgisayardaki kodu telefonunla tara ve Xiaomi oturumunu onayla.
+3. Xiaomi Home’da kullandığın bölgeyi gir. Tüm bölgeleri kontrol etmek için alanı boş bırakıp Enter’a bas.
+4. **MODEL** alanında `zhimi.airp.mb5` yazan kaydı bul. **IP** adresini Xiaomi Home ile karşılaştır. Birden fazla cihazın varsa **ID** değerini de kontrol et.
+5. **TOKEN** alanındaki 32 karakteri kopyalayıp Purifier 4 Controller’da **Cihaz tokeni** alanına yapıştır.
 
 ## Kullanım
 
-- Tepsi simgesine sol tıklayınca panel açılır. Dışarı tıklama, çarpı ve Esc paneli gizler. Sağ tıklayınca hızlı komutlar ve **Çıkış** görünür.
-- Varsayılan görünüm Modern. Ayarlar’da Minimal veya Modern seçilebilir. Panel Windows uygulama renk modunu, görev çubuğundaki yazı Windows sistem renk modunu izler.
-- **Cihaz** anahtarı gücü, **Negatif iyon** anahtarı iyon özelliğini değiştirir. Kalp, cihazın mevcut manuel hızını kullanır. Kayıtlı hız değiştirilmez. Üç kademe ayrı ayrı seçilebilir. Uyku modu telefondan seçildiğinde panelde gösterilir.
-- Modern görünümde renk PM2.5 ölçümüne bağlıdır. Uygulamanın kullandığı görsel aralıklar 0–20, 20 üzeri–35, 35 üzeri–55 ve 55 üzeridir (µg/m³). Bu renkler bir sağlık tavsiyesi veya resmî hava kalitesi endeksi değildir.
-- Ana panel açılınca ve açık kaldığı sürece 30 saniyede bir yenilenir. Güç, mod, gerekiyorsa kademe ve iyon önce okunur. Ardından PM2.5, sıcaklık ve nem sırayla gelir. Cihaz kapalıysa panel son ölçümleri temizler. Panel gizlenince başlamış işlem tamamlanabilir.
-- Mod seçimi hemen gösterilir ve cihazdan doğrulanır. Farklı moda geçerken en fazla beş saniyelik bilgi kullanılabilir. Aynı düğmeye yeniden basıldığında durum tekrar okunur. Hızlı seçimlerde son istek önceliklidir.
-- Sarı durumda son bilinen değerler korunur. Yanıtı kaybolan yazma komutu tekrarlanmaz. Uygun okuma hatalarında iki saniye sonra tek okuma denenir. İşlem başarısız olursa yaklaşık yedi saniye sonra bir defalık salt okunur kontrol yapılabilir. **Yenile** ile elle de kontrol edebilirsin.
-- **Ayarlar → Günlük** son oturumu açar veya TXT kopyası kaydeder. Günlükte istek ve işlem süreleriyle hata ayrıntıları İngilizce tutulur. Ham cihaz yanıtları, IP ve token yazılmaz. Yeni oturum eskisinin yerini alır.
+- **Panel** — Saatin yanındaki simgeye sol tıkla. Sağ tıklayınca hızlı komutlar ve **Çıkış** görünür.
+- **Fan hızı** — Auto veya üç kademeden birini seç. ♡ düğmesi cihazda kayıtlı manuel hızı kullanır.
+- **Negatif iyon** — Cihaz açıkken iyon özelliğini açıp kapatabilirsin.
+- **Ölçümler** — Panel açıldığında ve açık kaldığı sürece 30 saniyede bir yenilenir. Ayarları açtığında devam eden ölçümler tamamlanır. Modern görünümde renk PM2.5 değerine göre değişir.
+- **Görünüm** — Ayarlardan Modern veya Minimal’i seç. Panel Windows’un açık veya koyu temasını izler.
 
 ## Sıcaklık birimi
 
-**Ayarlar → Sıcaklık** bölümünde °C veya °F seç. Varsayılan °C’dir. Seçim kaydedilir ve panelde, tepsi ipucunda ve görev çubuğunda hemen uygulanır. Birim değişikliği cihaza komut göndermez. Günlükteki sıcaklık ölçümleri her zaman °C cinsindendir.
+**Ayarlar → Sıcaklık** bölümünden °C veya °F seç. Seçim panele, simge ipucuna ve görev çubuğuna hemen yansır.
 
 ## Görev çubuğunda sıcaklık
 
-- Gösterge isteğe bağlıdır. İlk açılışta kapalıdır. Etkinleştirince son sıcaklık kullanılır. Panel gizliyken beş dakikada bir yalnızca sıcaklık ölçümü istenir. İlk bağlantı için kimlik ve model kontrolü gerekebilir. Sıcaklık alınamazsa gösterge gizlenir.
-- Kaydırıcı veya sayı kutusuyla 0–800 px arasında önizle. **Kaydet** veya sayı alanında Enter konumu saklar. Geri dönünce kaydedilmemiş konum iptal edilir. **Sıfırla** varsayılan 176 px değerini kaydeder. Uzaklık, ana ekranın sol kenarından Windows ölçeğine göre hesaplanır.
-- Ana ekranın alt görev çubuğunu izleyen saydam, tıklamaları geçiren bir pencere kullanılır. Windows bu alanı ayırmadığı için diğer simgelerle çakışırsa konumu değiştir. Explorer içine kod yüklenmez. Tam ekran veya otomatik gizlenme algılandığında gösterge gizlenir. Masaüstü geçişlerinde Windows zamanlamasına göre kısa bir gecikme görülebilir.
-- Boştaki pencere konumu kontrolü saniyede birdir. Odak ve konum değişimi sonrasında kısa takip yapılır. Bu kontroller ağ trafiği oluşturmaz. Özelliği kapatmak göstergeyi ve arka plan sıcaklık zamanlayıcısını durdurur.
+**Görev çubuğunda göster** seçeneğini aç. Kaydırıcıyı sürükle veya **Soldan uzaklık** alanına bir değer girip **Kaydet**’e bas. Üst sınır ekran genişliğine ve Windows ölçeğine göre değişir. Böylece göstergeyi bildirim alanının hemen soluna da taşıyabilirsin. Gösterge ana ekranın alt görev çubuğunu izler ve tam ekran uygulamalarda gizlenir.
+
+Panel gizliyken gösterge beş dakikada bir yalnızca sıcaklığı okur. Cihaz bekleme modunda sıcaklık bildirmeye devam ederse değer güncellenir.
+
+## Bağlantı sorunları
+
+- **Sarı gösterge** — Panel son bilinen durumu gösteriyor. Güncel durumu görmek için **Yenile**’ye bas.
+- **Zaman aşımı** — Xiaomi Home’da IP adresini kontrol et. Konuk ağı cihazların birbirine erişmesini engelleyebilir.
+- **Geçersiz token** — Model ve IP adresinin aynı kayda ait olduğunu kontrol et. Cihazı yeniden eşleştirdiysen token değişmiş olabilir.
+- **Farklı ölçümler** — Cihaz ekranı ve uygulama değerleri farklı zamanlarda yenileyebilir veya yuvarlayabilir.
 
 ## Kaldırma
 
-**Ayarlar → Uygulamayı kaldır → Kaldır**. Onay ekranında varsayılan işlem İptal’dir. Kaldırma, geçerli kullanıcının başlangıç kaydını ve uygulamanın aşağıdaki dosyalarını temizler. Bunlar aynı klasörü kullanan eski sürümler tarafından da kullanılabilir.
+**Ayarlar → Uygulamayı kaldır → Kaldır** ile bu kopyayı, kayıtlı verileri ve Windows başlangıç kaydını silebilirsin. Cihazın ayarları, dışa aktardığın günlükler ve diğer EXE kopyaları korunur.
 
-- `%LOCALAPPDATA%\Purifier4Controller\connection.dat`
-- `%LOCALAPPDATA%\Purifier4Controller\appearance.ini`
-- `%LOCALAPPDATA%\Purifier4Controller\taskbar.ini`
-- `%LOCALAPPDATA%\Purifier4Controller\session.log`
-- HKCU\Software\Microsoft\Windows\CurrentVersion\Run altındaki Purifier4Controller değeri
+Yalnızca kayıtlı IP ve tokeni silmek için **Cihaz bağlantısı → Kayıtlı tokeni sil** seçeneğini kullan.
 
-Veri klasörü yalnızca boşsa silinir. Çalışmakta olan EXE’nin silinmesi için bir defalık Windows PowerShell yardımcısı açılır. Yardımcı ana uygulamanın kapanmasını bekler, dosya içeriğinin SHA-256 özetini kontrol eder ve doğruladığı EXE’yi siler. Kalıcı yardımcı dosya, hizmet veya zamanlanmış görev kurmaz. Cihazın ayarları, dışa aktarılan günlükler, sistem günlükleri, diğer EXE kopyaları korunur.
+<details>
+<summary>Yerel dosyalar, günlük ve başlangıç ayarı</summary>
 
-PowerShell kullanımını sınırlayan bir sistem politikası, yazma izni veya açık bir dosya kaldırmayı engelleyebilir. Hata olursa dosya izinlerini kontrol et. Güvenlik özelliklerini devre dışı bırakma. Gerekirse uygulamadan çıkıp yalnızca yukarıdaki kayıtlarla çalıştırdığın EXE’yi elle kaldır.
+Uygulama dosyalarını `%LOCALAPPDATA%\Purifier4Controller` klasöründe tutar.
 
+| Dosya | İçerik |
+| --- | --- |
+| `connection.dat` | Windows hesabına özel şifrelenmiş IP ve token |
+| `appearance.ini` | Dil, görünüm ve sıcaklık birimi |
+| `taskbar.ini` | Sıcaklık göstergesinin konumu |
+| `session.log` | Son oturumun İngilizce günlüğü, sıcaklıklar °C cinsinden |
+
+Uygulamayı yeniden açtığında günlük yenilenir. Saklamak için **Ayarlar → Günlük → Kopyasını kaydet (.txt)** seçeneğini kullan.
+
+**Windows ile başlat**, `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` altındaki `Purifier4Controller` kaydını ekler veya kaldırır. Kaldırma sırasında PowerShell, uygulama kapandıktan sonra EXE’yi doğrulayıp siler.
+
+</details>
 
 ## Kaynaktan derleme
 
-Depo kökünde PowerShell açıp `.\build.cmd test` çalıştır. Çıktı `bin\Purifier4Controller-v1.0.1.exe` olur. Çevrimdışı kontroller gerçek cihaza bağlanmaz. Sadece derlemek için `.\build.cmd` yeterli. [MIT lisansı](../LICENSE) · [Güvenlik](../SECURITY.md)
+Proje klasöründe PowerShell açıp `.\build.cmd test` çalıştır. Bu komut `bin\Purifier4Controller-v1.0.2.exe` dosyasını oluşturur ve çevrimdışı testleri çalıştırır. Yalnızca derlemek için `.\build.cmd` yeterli.
 
-Lisansı çevrimdışı görüntülemek için EXE’nin bulunduğu klasörde PowerShell açıp `.\Purifier4Controller-v1.0.1.exe --license` çalıştır.
+[MIT lisansı](../LICENSE) · [Güvenlik](../SECURITY.md) · Xiaomi ile resmî bağlantısı olmayan bağımsız bir projedir.

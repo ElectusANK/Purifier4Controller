@@ -5,13 +5,13 @@ title: ""
 labels: bug
 ---
 
-**Privacy check** — Omit tokens, QR codes, account details, addresses, serial numbers, device IDs, raw logs and terminal screenshots. Use the Security tab for vulnerabilities.
+<!-- Issues are public. Leave out tokens, device IDs and raw logs. Use the Security tab for vulnerabilities. -->
 
-**Versions**
-- Controller release
+**Setup**
+- Controller version
 - Windows version and display scale
-- Product model code only
-- Language, layout and taskbar options if relevant
+- Purifier model
+- Language, layout or taskbar settings if relevant
 
 **Steps to reproduce**
 1.
@@ -20,4 +20,4 @@ labels: bug
 
 **Actual behavior**
 
-**Optional** — Include only a reviewed, redacted error line.
+**Error message** (optional)

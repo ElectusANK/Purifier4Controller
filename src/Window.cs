@@ -111,7 +111,7 @@ namespace Purifier4 {
         void CheckTheme(){
             bool light=LightTheme();
             float zoom=GetScale();
-            if(light==Ui.Light && Math.Abs(zoom-scale)<.001f)return;
+            if(light==Ui.Light && Math.Abs(zoom-scale)<.001f){RefreshPositionRange();return;}
             if(dialogOpen)return;
             scale=zoom;Ui.Palette(light);Rebuild();
             if(Visible)Position();
@@ -276,12 +276,12 @@ namespace Purifier4 {
             UserAction(lastMode.Power?ActionId.Off:ActionId.On,"Panel");
         }
         void Config(string trouble){
-            if(quitting || removing || busy)return;
+            if(quitting || removing)return;
+            // Navigating only pauses future refreshes. The worker finishes accepted requests.
             panelTimer.Stop();CancelRecovery();
-            if(nextSensor<order.Length && lastMode!=null)sensorStale=true;
-            StopSensors();editing=true;
+            editing=true;
             home.Hide();config.Show();
-            Navigate(!ready?Page.Connection:Page.Settings);
+            Navigate(!ready && !busy?Page.Connection:Page.Settings);
             if(trouble!=null)Info(trouble,true);
         }
         void Home(){
@@ -327,7 +327,7 @@ namespace Purifier4 {
             Hide();
             if(editing){
                 RestoreOffset();
-                if(ready && client!=null)Home();
+                if((ready || busy) && client!=null)Home();
                 else if(page==Page.Remove)Navigate(Page.Settings);
             }
         }
@@ -349,7 +349,6 @@ namespace Purifier4 {
             if(!working)Close();
             else {feedback.Text=T("wait");tray.Text=T("wait");}
         }
-        ToolStripItem cfgItem;
         void RefreshMenu(){
             menu.SuspendLayout();
             while(menu.Items.Count>0){var old=menu.Items[0];menu.Items.RemoveAt(0);old.Dispose();}
@@ -375,8 +374,8 @@ namespace Purifier4 {
                 }
             }
             menu.Items.Add(new ToolStripSeparator());
-            cfgItem=menu.Items.Add(T("settings"),null,delegate{
-                if(!busy && !removing){if(!editing)Config(null);if(page!=Page.Settings)Navigate(Page.Settings);OpenPanel();}
+            menu.Items.Add(T("settings"),null,delegate{
+                if(!quitting && !removing){if(!editing)Config(null);if(page!=Page.Settings)Navigate(Page.Settings);OpenPanel();}
             });
             menu.Items.Add(T("quit"),null,delegate{Quit();});
             menu.ResumeLayout();
@@ -406,7 +405,6 @@ namespace Purifier4 {
                 if(removing || quitting || dialogOpen){e.Cancel=true;return;}
                 foreach(ToolStripItem item in menu.Items)
                     if(item.Tag is ActionId)item.Enabled=client!=null&&!editing&&!quitting;
-                cfgItem.Enabled=!busy;
             };
         }
     }

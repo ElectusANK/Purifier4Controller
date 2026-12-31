@@ -115,6 +115,23 @@ namespace Purifier4 {
                 @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
                 "SystemUsesLightTheme",0))!=0;}catch{return false;}
         }
+        const int IndicatorWidth=128;
+        // Store positions in 96-DPI units, independent of the panel's own zoom.
+        // A smaller desktop temporarily limits the position without rewriting the saved value.
+        internal static int MaxOffset(int width,int scale){
+            if(scale<72 || scale>768 || width<=0)return 0;
+            int free=Math.Max(0,width-IndicatorWidth*scale/96);
+            return (int)Math.Min(int.MaxValue,(free*96L+95)/scale);
+        }
+        internal static int CurrentMaximum(){
+            int scale=96;
+            if(Environment.OSVersion.Platform==PlatformID.Win32NT){
+                IntPtr task=FindWindow("Shell_TrayWnd",null);
+                if(task!=IntPtr.Zero)scale=(int)GetDpiForWindow(task);
+                if(scale<72 || scale>768)scale=96;
+            }
+            return MaxOffset(Screen.PrimaryScreen.Bounds.Width,scale);
+        }
         // Reject detached/floating, missing or fully retracted bars. Clip the
         // moving bitmap at the monitor edge, including vertically stacked displays.
         internal static Rectangle Place(Rectangle screen,Rectangle task,int scale,int x){
@@ -122,8 +139,10 @@ namespace Purifier4 {
                task.Height>112*scale/96 || Math.Abs(task.Left-screen.Left)>3 ||
                Math.Abs(task.Right-screen.Right)>3 || task.Bottom<screen.Bottom-3 ||
                task.Top>=screen.Bottom-2)return Rectangle.Empty;
-            int w=128*scale/96, h=Math.Min(task.Height,42*scale/96);
-            int left=task.Left+x*scale/96, top=task.Top+(task.Height-h)/2;
+            int w=IndicatorWidth*scale/96, h=Math.Min(task.Height,42*scale/96);
+            if(x<0 || w>screen.Width)return Rectangle.Empty;
+            int margin=Math.Min(x,MaxOffset(screen.Width,scale));
+            int left=screen.Left+(int)(margin*(long)scale/96), top=task.Top+(task.Height-h)/2;
             int visible=Math.Min(h,screen.Bottom-top);
             if(visible<=2 || left<screen.Left || left+w>screen.Right)return Rectangle.Empty;
             return new Rectangle(left,top,w,visible);
@@ -307,7 +326,7 @@ namespace Purifier4 {
             }finally{image.UnlockBits(data);}
         }
         internal static Bitmap Render(double value,int dpi,bool light){
-            int w=128*dpi/96,h=42*dpi/96;
+            int w=IndicatorWidth*dpi/96,h=42*dpi/96;
             int em=(int)Math.Round(12*dpi/96.0,MidpointRounding.AwayFromZero);
             int x=(int)Math.Round(32*dpi/96.0);
             var image=new Bitmap(w,h,PixelFormat.Format32bppPArgb);

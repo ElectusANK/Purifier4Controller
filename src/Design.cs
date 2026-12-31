@@ -182,17 +182,17 @@ namespace Purifier4 {
         }
     }
     sealed class RangeBar:Control {
-        internal int Value;
+        internal int Value,Maximum;
         internal Action<int> Change;
         internal RangeBar(){
             Cursor=Cursors.Hand;DoubleBuffered=true;TabStop=true;
             AccessibleRole=AccessibleRole.Slider;
         }
-        void Apply(int n){Change(Math.Max(0,Math.Min(800,n)));}
+        void Apply(int n){Change(Math.Max(0,Math.Min(Maximum,n)));}
         protected override void OnMouseDown(MouseEventArgs e){if(e.Button==MouseButtons.Left){Focus();Capture=true;MoveTo(e.X);}}
         protected override void OnMouseMove(MouseEventArgs e){if(Capture && e.Button==MouseButtons.Left)MoveTo(e.X);}
         protected override void OnMouseUp(MouseEventArgs e){Capture=false;}
-        void MoveTo(int x){Apply((int)Math.Round((x-Height*.34)*800.0/(Width-Height*.68)));}
+        void MoveTo(int x){Apply((int)Math.Round((x-Height*.34)*Maximum/(Width-Height*.68)));}
         protected override bool IsInputKey(Keys key){
             return key==Keys.Left||key==Keys.Right||key==Keys.Home||key==Keys.End||base.IsInputKey(key);
         }
@@ -200,12 +200,12 @@ namespace Purifier4 {
             if(e.KeyCode==Keys.Left)Apply(Value-1);
             if(e.KeyCode==Keys.Right)Apply(Value+1);
             if(e.KeyCode==Keys.Home)Apply(0);
-            if(e.KeyCode==Keys.End)Apply(800);
+            if(e.KeyCode==Keys.End)Apply(Maximum);
         }
         protected override void OnPaint(PaintEventArgs e){
             var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;
             float r=Height*.31f,y=Height*.50f,x=Height*.34f;
-            float thumb=x+(Width-2*x)*Value/800f;
+            float thumb=x+(Width-2*x)*Math.Min(Maximum,Value)/(float)Math.Max(1,Maximum);
             using(var line=new Pen(Ui.Mix(Ui.Bg,Ui.Text,.24),Height*.095f))g.DrawLine(line,x,y,Width-x,y);
             using(var bar=new Pen(Ui.Accent,Height*.12f))g.DrawLine(bar,x,y,thumb,y);
             using(var edge=new SolidBrush(Ui.Edge))g.FillEllipse(edge,thumb-r,y-r,2*r,2*r);
@@ -293,8 +293,7 @@ namespace Purifier4 {
             AccessibleName="PM2.5 "+value+" µg/m³ · "+air;
         }
         static void Device(Graphics g,string pm,bool power){
-            // The front and narrow side share a rounded edge. Keep the display
-            // circular and the top grille centered when changing the proportions.
+            // The front and narrow side share a rounded edge.
             for(int i=0;i<22;i++){
                 float t=i/22f;
                 using(var b=new SolidBrush(Color.FromArgb(3+i/4,1,19,31)))
@@ -343,15 +342,32 @@ namespace Purifier4 {
                 cap.AddBezier(101,18,98,19.7f,96,19.7f,92,19.4f);
                 cap.AddLine(92,19.4f,43,16);
                 cap.AddBezier(43,16,40,15.8f,38,15,38,13);
-                using(var top=new LinearGradientBrush(new Rectangle(37,3,80,17),Ui.C(0xf9fcfc),Ui.C(0xc4ced3),0f))
+                cap.CloseFigure();
+                // The outlet spans the entire rounded square. Project its radial
+                // slats onto the top plane, then clip them to the curved rim.
+                using(var top=new LinearGradientBrush(new Rectangle(37,2,80,19),Ui.C(0x65747e),Ui.C(0x33414d),90f))
                     g.FillPath(top,cap);
+                var clip=g.Save();
+                g.SetClip(cap,CombineMode.Intersect);
+                const float cx=76.9f,cy=11.05f;
+                using(var slat=new Pen(Ui.C(0xe5edf1),.78f)){
+                    for(int k=0;k<72;k++){
+                        double a=k*Math.PI/36;
+                        float u=(float)Math.Cos(a),v=(float)Math.Sin(a);
+                        float r=1.06f/Math.Max(Math.Abs(u),Math.Abs(v));
+                        float dx=29.7f*u-9.9f*v,dy=1.92f*u+5.36f*v;
+                        // Foreshorten the ribs that run along the long axis.
+                        slat.Width=Math.Max(.22f,5.9f/(float)Math.Sqrt(dx*dx+dy*dy));
+                        g.DrawLine(slat,cx,cy,cx+r*dx,cy+r*dy);
+                    }
+                }
+                using(var ring=new Pen(Ui.C(0xf3f6f7),.58f))
+                    g.DrawEllipse(ring,cx-18,cy-3.25f,36,6.5f);
+                using(var disk=new SolidBrush(Ui.C(0xe3e9ed)))
+                    g.FillEllipse(disk,cx-6.9f,cy-1.35f,13.8f,2.7f);
+                g.Restore(clip);
+                using(var rim=new Pen(Ui.C(0xf5f8f9),1.15f))g.DrawPath(rim,cap);
             }
-            g.FillEllipse(Brushes.DimGray,46,5.4f,62,11.2f);
-            using(var p=new Pen(Ui.C(0xb9c4c9),.49f)){
-                for(int k=0;k<6;k++)g.DrawEllipse(p,46+4.6f*k,5.4f+.83f*k,62-9.2f*k,11.2f-1.66f*k);
-                for(int k=0;k<40;k++)g.DrawLine(p,77,11,77+(float)Math.Cos(k*Math.PI/20)*31,11+(float)Math.Sin(k*Math.PI/20)*5.6f);
-            }
-            g.FillEllipse(Brushes.Gray,72.8f,10,8.4f,2);
             using(var black=new SolidBrush(Ui.C(0x10191d)))g.FillEllipse(black,59.4f,36.8f,17.6f,17.6f);
             using(var rim=new Pen(Ui.C(0x859399),.68f))g.DrawEllipse(rim,59.4f,36.8f,17.6f,17.6f);
             if(power){

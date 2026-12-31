@@ -148,7 +148,7 @@ namespace Purifier4 {
             if(!working)Pump();
         }
         void StartWaitingRefresh(){
-            if(busy || quitting || editing || waitingRefresh==null)return;
+            if(busy || quitting || waitingRefresh==null)return;
             var op=waitingRefresh;waitingRefresh=null;
             StartOperation(op);
         }
@@ -165,7 +165,7 @@ namespace Purifier4 {
             working=true;
             try {
                 if(temperatureDue)await ReadTemperatureOnly();
-                while(!quitting && !editing && (pending.HasValue || nextSensor<order.Length)){
+                while(!quitting && (pending.HasValue || nextSensor<order.Length)){
                     if(pending.HasValue) {
                         var op=queued;queued=null;
                         var id=op.Id;active=id;
@@ -267,7 +267,7 @@ namespace Purifier4 {
                 foreach(var m in measurements)m.ForeColor=fg;
             }else if(refresh){
                 StopSensors();
-                if(measureRequested && !editing && !quitting){
+                if(measureRequested && !quitting){
                     nextSensor=0;sensorRecovery=automatic;sensorStale=false;
                 }
                 if(!s.Ion.HasValue){ionStale=true;ScheduleRecovery(automatic);}

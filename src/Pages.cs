@@ -75,11 +75,11 @@ namespace Purifier4 {
             SaveAppearance();
         }
         void SettingsPage(){
-            Header(config,T("settings"),delegate{if(ready){
+            Header(config,T("settings"),delegate{if(ready || busy){
                 Home();
                 if(Warning && !busy && client!=null)Request(ActionId.Refresh,false,false,"Returned from settings");
             }else Navigate(Page.Connection);});
-            Lab(config,"v1.0.1",269,14,58,34,12,Muted).TextAlign=ContentAlignment.MiddleRight;
+            Lab(config,"v1.0.2",269,14,58,34,12,Muted).TextAlign=ContentAlignment.MiddleRight;
             Lab(config,T("look"),19,67,150,29,15,fg,true);
             LanguageSelect(115);
             Lab(config,T("style"),20,137,123,36,15,fg);
@@ -157,7 +157,7 @@ namespace Purifier4 {
             try{
                 using(var dialog=new SaveFileDialog{
                     Title=T("export"),Filter="TXT (*.txt)|*.txt",
-                    FileName="Purifier4-v1.0.1-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".txt",
+                    FileName="Purifier4-v1.0.2-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".txt",
                     DefaultExt="txt",AddExtension=true,OverwritePrompt=true,RestoreDirectory=true
                 }){
                     dialogOpen=true;

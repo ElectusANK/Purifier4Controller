@@ -1,20 +1,22 @@
 # Contributing
 
-Start with a focused issue or pull request describing the user-visible problem. Use English or Turkish. For a security issue follow [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome in English or Turkish. Describe the problem, what you tested and what still needs a device check. [Report security issues privately](SECURITY.md#report-a-vulnerability).
 
-1. On Windows 11, run `.\build.cmd test` from the repository root. The offline checks use a temporary folder for migration tests. They never contact a purifier or change your saved connection.
-2. Keep local data, logs, binaries and device-specific values out of commits. Review the staged diff, including screenshots and metadata.
-3. For language changes, keep the language order in `src/Lang.cs` and one non-empty column per language in `src/Strings.txt`. Check the panel in both layouts.
-4. Explain what you tested and what still needs hardware verification. Contributions are accepted under the [MIT license](LICENSE).
+## Before submitting
+
+- Run `.\build.cmd test` in the project folder on Windows 11. The offline tests use a temporary folder for profile migration.
+- Check the diff for local data, credentials, logs and binaries.
+- For translations, follow the language order in `src/Lang.cs`, fill every column in `src/Strings.txt` and check both layouts.
+
+Contributions use the [MIT license](LICENSE). The Windows workflow builds and tests the app.
 
 ## Manual release checks
 
-Use your own supported device. Keep a record of its original settings and restore them after the test.
+Record the purifier’s settings before testing and restore them afterward.
 
-- Check first launch, tray actions, closing on outside click, both layouts and light/dark themes at common scaling levels.
-- Check power, Auto, each fan level and the heart. Verify that selecting the heart leaves the saved manual speed intact. Repeat the active mode and compare the final state with Xiaomi Home.
-- Toggle negative ions, refresh after changing the setting on the phone, and compare sensor readings. Check °C and °F.
-- Check the taskbar with auto-hide, Show Desktop and a full-screen window. Check that disabling the option stops the temperature timer.
-- Use a disposable Windows profile to check startup, forgetting credentials and uninstall. Do not run uninstall against a profile containing settings you need.
-
-The Windows workflow builds and tests only. It does not create releases or contact a device.
+- Try first launch, tray actions and clicking outside the panel. Check both layouts, light and dark themes and display scaling.
+- Check power, Auto, all three levels and ♡. Verify the saved speed stays unchanged. Select the active mode again and compare with Xiaomi Home.
+- Toggle negative ions from the phone and refresh the panel. Compare readings and test °C and °F.
+- Open Settings from the gear and tray during refresh. Check that all three readings arrive and returning to the panel works.
+- Test a four-digit taskbar margin, restart, then change resolution and scaling. Test taskbar auto-hide, Show Desktop and full-screen apps. Turning off the indicator should stop its timer.
+- Use a temporary Windows profile to test startup, forgetting the token and uninstalling.
