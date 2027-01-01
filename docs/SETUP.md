@@ -36,6 +36,14 @@ Turn on the purifier to see all three sensor readings in the panel.
 | Invalid token or model | Match the model and IP again. Pairing the device again can change its token. |
 | Readings differ from the purifier display | The display and app may round readings or refresh at different times. |
 
+### Occasional connection issues
+
+The purifier may occasionally return errors such as `-4004` or `-9999`. The controller automatically attempts to recover from these errors.
+
+If the purifier loses its Wi-Fi connection, allow around five minutes for it to reconnect, then select **Refresh**. Recovery times may vary.
+
+If the issue persists, check whether the purifier responds in Xiaomi Home.
+
 ## 4. Manage local data
 
 - **Device connection → Forget saved token** deletes the saved IP and token from this PC.
